@@ -94,9 +94,15 @@ export default function Pagos() {
     setError("");
 
     try {
-        const respuesta = await fetch(`${API_URL}/caja/abrir`, {
-            method: "POST"
-        });
+        const respuesta = await fetch(
+            "http://127.0.0.1:3001/api/caja/abrir",
+            {
+                method: "POST",
+                headers: {
+                    "X-ParkControl": "abrir-caja"
+                }
+            }
+        );
 
         const datos = await respuesta.json();
 
@@ -112,7 +118,7 @@ export default function Pagos() {
     } finally {
         setAbriendoCaja(false);
     }
-  }
+}
 
   // Ejecutar la búsqueda manual
   function enviarBusqueda(evento) {
