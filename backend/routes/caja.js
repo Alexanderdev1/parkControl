@@ -20,8 +20,12 @@ router.post("/abrir", (req, res) => {
         );
 
         if (resultado.status !== 0) {
-            throw new Error("No se pudo enviar el comando");
-        }
+    console.log("Estado:", resultado.status);
+    console.log("Error:", resultado.error);
+    console.log("Detalle:", resultado.stderr?.toString());
+
+    throw new Error("No se pudo enviar el comando");
+}
 
         res.json({
             mensaje: "Comando de apertura enviado correctamente"
