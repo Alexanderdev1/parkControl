@@ -10,6 +10,7 @@ import historialRoutes from './routes/historial.js'
 import excelRoutes from './routes/excel.js'
 import pagosRoutes from "./routes/pagos.js";
 import comprobantesRoutes from "./routes/comprobantes.js";
+import cajaRoutes from "./routes/caja.js";
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
 
 
 //llamamos las rutas
@@ -29,6 +31,7 @@ app.use("/api/historial", historialRoutes)
 app.use("/api/excel", excelRoutes)
 app.use("/api/pagos", pagosRoutes);
 app.use("/api/comprobantes", comprobantesRoutes);
+app.use("/api/caja", cajaRoutes);
 
 
 //Esta es nuestra ruta principald

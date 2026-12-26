@@ -21,6 +21,9 @@ export default function Pagos() {
   const [metodoPago, setMetodoPago] = useState("efectivo");
   const [pagoRealizado, setPagoRealizado] = useState(null);
 
+  const [abriendoCaja, setAbriendoCaja] = useState(false);
+  const [mensajeCaja, setMensajeCaja] = useState("");
+
   const [error, setError] = useState("");
   const [buscando, setBuscando] = useState(false);
   const [guardando, setGuardando] = useState(false);
@@ -81,6 +84,33 @@ export default function Pagos() {
       setError(error.message);
     } finally {
       setBuscando(false);
+    }
+  }
+
+  //Funcion abrir caja
+  async function abrirCaja() {
+    setAbriendoCaja(true);
+    setMensajeCaja("");
+    setError("");
+
+    try {
+        const respuesta = await fetch(`${API_URL}/caja/abrir`, {
+            method: "POST"
+        });
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(datos.mensaje);
+        }
+
+        setMensajeCaja(datos.mensaje);
+
+    } catch (error) {
+        setError(error.message);
+
+    } finally {
+        setAbriendoCaja(false);
     }
   }
 
@@ -157,11 +187,35 @@ export default function Pagos() {
     <div className="space-y-8">
       {/* Encabezado */}
       <div>
-        <h1 className="text-3xl font-semibold">Registrar pago</h1>
+       <div className="flex flex-wrap items-center justify-between gap-4">
+
+    <div>
+        <h1 className="text-3xl font-semibold">
+            Registrar pago
+        </h1>
 
         <p className="text-slate-400 mt-2">
-          Consulta y liquida el servicio de parqueadero.
+            Consulta y liquida el servicio de parqueadero.
         </p>
+    </div>
+
+    <button
+        type="button"
+        onClick={abrirCaja}
+        disabled={abriendoCaja}
+        className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-lg cursor-pointer disabled:opacity-50"
+    >
+        <Wallet size={20} />
+
+        {abriendoCaja ? "Abriendo..." : "Abrir caja"}
+    </button>
+</div>
+{/* Mensaje de apertura de caja */}
+{mensajeCaja && (
+    <div className="bg-green-500/10 border border-green-500/30 text-green-400 rounded-lg p-4">
+        {mensajeCaja}
+    </div>
+)}
       </div>
 
       {/* Tarifas */}
